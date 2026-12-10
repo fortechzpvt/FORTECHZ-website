@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import Link from "next/link";
+import { SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Our Work | Client Projects | Fortechz",
   description:
-    "Explore how Fortechz delivers custom POS systems, high performing websites, and digital platforms across retail, tourism, and education in Sri Lanka.",
+    "Explore how Fortechz delivers custom POS systems, high performing websites, cybersecurity platforms, and digital products across retail, tourism, education, and security in Sri Lanka.",
   alternates: { canonical: "/work" },
   openGraph: {
     title: "Our Work | Fortechz",
     description:
-      "Client projects delivered by Fortechz across retail, tourism, and hospitality in Sri Lanka.",
+      "Client projects and products delivered by Fortechz across retail, tourism, education, and cybersecurity in Sri Lanka.",
     url: "/work",
     images: ["/og-image.png"],
   },
@@ -72,7 +73,36 @@ const projects: Project[] = [
     tags: ["Business Group", "Web Design", "Responsive", "Hub"],
     link: "https://shopnalini.com/",
   },
+  {
+    index: "06",
+    client: "Fortechz Pentest",
+    type: "Security Platform",
+    year: "2026",
+    desc: "An automated penetration testing and monitoring platform that scans websites, APIs, and cloud assets for vulnerabilities, watches the dark web for leaked credentials, and explains findings in plain language for business owners and in full technical detail for engineers.",
+    tags: ["Cybersecurity", "Pentesting", "Dark Web Monitoring", "Compliance"],
+    link: "https://pentest.fortechz.com/",
+  },
 ];
+
+const projectsJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Fortechz Projects",
+  itemListElement: projects.map((p, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    item: {
+      "@type": "CreativeWork",
+      name: p.client,
+      description: p.desc,
+      genre: p.type,
+      keywords: p.tags.join(", "),
+      url: p.link,
+      dateCreated: p.year,
+      creator: { "@id": `${SITE_URL}/#organization` },
+    },
+  })),
+};
 
 export default function WorkPage() {
   const projectCount = projects.length.toString().padStart(2, "0");
@@ -80,6 +110,10 @@ export default function WorkPage() {
   return (
     <main className="min-h-screen bg-canvas pt-14">
       <BreadcrumbJsonLd name="Work" path="/work" />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectsJsonLd) }}
+      />
 
       {/* Page Header */}
       <section className="px-6 md:px-10 lg:px-16 pt-20 pb-16 border-b border-ink/10">
