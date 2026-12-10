@@ -4,7 +4,7 @@ import { SITE_URL } from "@/lib/seo";
 export const dynamic = "force-static";
 
 // Bump when page content changes; avoids a fresh timestamp on every build.
-const LAST_UPDATED = "2026-10-07";
+const LAST_UPDATED = "2026-12-10";
 
 const SERVICE_SLUGS = [
   "business-website",
